@@ -27,7 +27,7 @@ program = input_file.read()
 test_program = "obbvb"
 
 inputs = {
-    "r" : 0,
+    "r" : 6,
     "o" : 1,
     "y" : 2,
     "g" : 3,
@@ -44,7 +44,29 @@ for char in program.strip("\n"):
     acc += new
     curr += new
     curr = curr % 6
-    print(f"moves {new} steps")
-    print(curr)
+
+print(acc)
+
+
+# Part 2
+#
+# We are looking to find the longest program now
+# Im thinking we can just convert the list, sort it in descending order then run the same program
+
+prog_lst = []
+for char in program.strip("\n"):
+    prog_lst.append(inputs.get(char))
+    prog_lst.sort(reverse = True)
+
+curr = 0
+acc = 0
+
+# modified from above
+for move in prog_lst:
+    new = (6 + move - curr) % 6
+    if new == 0: new += 6
+    acc += new
+    curr += new
+    curr = curr % 6
 
 print(acc)
